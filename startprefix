@@ -60,6 +60,12 @@ RETAIN="HOME=$HOME TERM=$TERM USER=$USER SHELL=$SHELL"
 [[ -n ${SSH_AUTH_SOCK} ]] && RETAIN+=" SSH_AUTH_SOCK=$SSH_AUTH_SOCK"
 # if we're on some X terminal, makes sense to inherit that too
 [[ -n ${DISPLAY} ]] && RETAIN+=" DISPLAY=$DISPLAY"
+# if we may need inherit XAUTHORITY to connect to X server
+[[ -n ${XAUTHORITY} ]] && RETAIN+=" XAUTHORITY=$XAUTHORITY"
+# if we're on some WAYLAND environment, makes sense to inherit that too
+[[ -n ${WAYLAND_DISPLAY} ]] && RETAIN+=" WAYLAND_DISPLAY=$WAYLAND_DISPLAY"
+# inherit session DBUS to make GUI application works
+[[ -n ${DBUS_SESSION_BUS_ADDRESS} ]] && RETAIN+=" DBUS_SESSION_BUS_ADDRESS=$DBUS_SESSION_BUS_ADDRESS"
 if [[ -d /proc/registry ]]; then # we're on Cygwin
 	# crucial to Windows but cannot be restored, see
 	# https://cygwin.com/ml/cygwin/2019-08/msg00072.html
